@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Assisted Interactive Engineering Simulation and Virtual Laboratory Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="portal-mode">
+  <!-- Ambient Background Layers (N.E.O. wavy rays + subtle architectural grid) -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-rays"></div>
+    <div class="bg-ray-beams">
+      <span class="light-beam beam-1"></span>
+      <span class="light-beam beam-2"></span>
+      <span class="light-beam beam-3"></span>
+      <span class="light-beam beam-4"></span>
+    </div>
+    <div class="bg-ray-sheen"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <!-- ========== SHARED PORTAL SHELL (HOME / LABS / DASHBOARD / GUIDE / ABOUT) ========== -->
+  <div id="portalScreen" class="screen portal-screen">
+    <header class="portal-nav">
+      <button type="button" class="brand nav-brand-btn" data-nav="home" title="AI-Assisted Interactive Engineering Simulation and Virtual Laboratory Platform">
+        <div class="brand-mark">
+          <svg viewBox="0 0 28 28" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2L25 8.2v11.6L14 26 3 19.8V8.2L14 2z" stroke="#38bdf8"/>
+            <path d="M14 2v24M3 8.2l11 6.3 11-6.3" stroke="#818cf8" opacity="0.8"/>
+            <circle cx="14" cy="14.5" r="2.6" fill="#2dd4bf" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>AI Virtual Lab</strong>
+          <span>Interactive Engineering Platform</span>
+        </div>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="labs">Labs</button>
+        <button type="button" class="nav-link" data-nav="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-nav="guide">Guide</button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="nav-right">
+        <div id="authNavArea" class="auth-nav-area">
+          <button type="button" id="openAuthBtn" class="btn-auth-nav">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE 1: HOME / LANDING (N.E.O. Inspired Centered Hero) -->
+    <section id="page-home" class="portal-page active">
+      <div class="hero-stage">
+        <div class="hero-watermark" aria-hidden="true">VIRTUAL LAB</div>
+
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>AI-Assisted Interactive Engineering Simulation and Virtual Laboratory Platform</span>
+        </div>
+
+        <h1 class="hero-title">
+          Master Engineering<br />
+          Through <em>Interactive</em> Simulations
+        </h1>
+
+        <p class="hero-subtitle">
+          Explore deterministic physics, electronics, and networking labs, run real Python, SQL, and Web code in your browser, and learn step-by-step with an AI Tutor — all locally at zero cost.
+        </p>
+
+        <!-- Glowing N.E.O.-style Command Bar -->
+        <form id="heroSearchForm" class="command-bar">
+          <svg class="cmd-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="text"
+            id="heroSearchInput"
+            placeholder="Search a lab or experiment (e.g. titration, SQL, RLC, Python)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-neo-primary">Launch →</button>
+        </form>
+      </div>
+
+      <!-- Compact 3-Card Feature Strip -->
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>Deterministic <em>Solvers</em></h3>
+          <p>Real-time mathematical and circuit models run locally with live sliders, waveforms, and anomaly alerts across every engineering lab.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-num">02</div>
+          <h3>Live <em>Code</em> Sandboxes</h3>
+          <p>Write and run Python, SQLite queries, and HTML/CSS/JS live — plus built-in AI code review and C/Java compiler detection.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>Context-Aware <em>AI Tutor</em></h3>
+          <p>Simu-Bot reads your active experiment sliders, console outputs, and warnings to give targeted hints and step-by-step explanations.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 2: LABS (Organized by Branch: CSE / ECE / EEE) -->
+    <section id="page-labs" class="portal-page hidden">
+      <div class="page-head">
+        <div>
+          <span class="page-kicker">Interactive Catalog</span>
+          <h2 id="hubSectionTitle" class="page-title">Select Your <em>Branch</em></h2>
+          <p id="hubSectionSub" class="page-desc">Choose CSE, ECE, or EEE to view your engineering labs</p>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="hubSearch" placeholder="Filter labs or experiments..." autocomplete="off" />
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </div>
+      </div>
+
+      <!-- Step 1: 3 Branch Selector Cards (shown before a branch is chosen) -->
+      <section id="branchSelectorGrid" class="branch-select-grid">
+        <button type="button" class="branch-card-big" data-select-branch="CSE">
+          <span class="branch-code">CSE</span>
+          <h3>Computer Science &amp; Engineering</h3>
+          <p>Programming, Data Structures, Algorithms, DBMS, Networks, OS, AI/ML &amp; Full Stack labs.</p>
+          <span class="branch-cta">Open CSE Labs →</span>
+        </button>
+
+        <button type="button" class="branch-card-big ece" data-select-branch="ECE">
+          <span class="branch-code">ECE</span>
+          <h3>Electronics &amp; Communication</h3>
+          <p>Circuits, EDC, Communications, Signal Processing, IC Applications, VLSI &amp; Microprocessors.</p>
+          <span class="branch-cta">Open ECE Labs →</span>
+        </button>
+
+        <button type="button" class="branch-card-big eee" data-select-branch="EEE">
+          <span class="branch-code">EEE</span>
+          <h3>Electrical &amp; Electronics</h3>
+          <p>Electrical Circuits, Machines, Power Electronics, Measurements, Control &amp; IoT labs.</p>
+          <span class="branch-cta">Open EEE Labs →</span>
+        </button>
+      </section>
+
+      <!-- Step 2: Year/Sem/Branch Toolbar & Lab Grid (shown only after selecting a branch or searching) -->
+      <section id="hubToolbar" class="hub-toolbar hidden">
+        <div class="toolbar-left">
+          <button type="button" id="backToBranchesBtn" class="btn-back-branches">← Branches</button>
+          <div class="toolbar-divider"></div>
+
+          <div class="year-deck" id="yearTabs">
+            <button type="button" class="year-card active" data-year="ALL">All Years</button>
+            <button type="button" class="year-card" data-year="1">1st</button>
+            <button type="button" class="year-card" data-year="2">2nd</button>
+            <button type="button" class="year-card" data-year="3">3rd</button>
+            <button type="button" class="year-card" data-year="4">4th</button>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div id="branchChips" class="chip-row branch-row">
+            <button type="button" class="chip b-cse" data-branch="CSE">CSE</button>
+            <button type="button" class="chip b-ece" data-branch="ECE">ECE</button>
+            <button type="button" class="chip b-eee" data-branch="EEE">EEE</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <span class="filter-label">Semester</span>
+          <div id="semChips" class="chip-row"></div>
+        </div>
+      </section>
+
+      <!-- Tactile 3D Isometric Lab Cards Grid -->
+      <section id="labCardsGrid" class="cards-grid hidden"></section>
+    </section>
+
+    <!-- PAGE 3: STUDENT LMS DASHBOARD -->
+    <section id="page-dashboard" class="portal-page hidden">
+      <div id="dashboardGuestGate" class="lms-guest-gate hidden">
+        <span class="page-kicker">Student LMS Portal</span>
+        <h2 class="page-title">Sign in to track your <em>Progress</em></h2>
+        <p class="page-desc">Save your slider readings, code editor work, and completed steps automatically — and resume right where you left off every time you log in.</p>
+        <div class="hero-cta-row">
+          <button type="button" id="dashSignInBtn" class="btn-neo-primary lg">Sign In →</button>
+          <button type="button" id="dashRegisterBtn" class="btn-neo-ghost lg">Create Student Account</button>
+        </div>
+      </div>
+
+      <div id="dashboardContent" class="hidden">
+        <div class="lms-banner">
+          <div class="lms-banner-left">
+            <span class="page-kicker">Student Learning Portal</span>
+            <h2 id="dashWelcomeTitle" class="lms-welcome">Welcome back, <em>Student</em></h2>
+            <p id="dashMetaLine" class="lms-meta">CSE · Year 1 · Semester I-I</p>
+          </div>
+          <div class="lms-banner-actions">
+            <button type="button" class="btn-neo-ghost" data-nav="labs">Browse All Labs</button>
+            <button type="button" id="dashRefreshBtn" class="btn-neo-ghost">↻ Refresh</button>
+          </div>
+        </div>
+
+        <div id="dashContinueCard" class="lms-continue-card hidden"></div>
+
+        <div class="lms-kpi-grid">
+          <article class="lms-kpi-card">
+            <small>Experiments Completed</small>
+            <strong id="kpiCompleted">0</strong>
+            <span id="kpiCompletedSub" class="lms-kpi-sub">across your labs</span>
+          </article>
+          <article class="lms-kpi-card">
+            <small>In Progress</small>
+            <strong id="kpiInProgress">0</strong>
+            <span class="lms-kpi-sub">saved &amp; resumable</span>
+          </article>
+          <article class="lms-kpi-card">
+            <small>Overall Progress</small>
+            <strong id="kpiPct">0%</strong>
+            <div class="lms-mini-bar"><div id="kpiPctBar" class="lms-mini-fill"></div></div>
+          </article>
+          <article class="lms-kpi-card">
+            <small>Active Streak</small>
+            <strong id="kpiStreak">0 days</strong>
+            <span id="kpiChatsSub" class="lms-kpi-sub">0 AI tutor questions</span>
+          </article>
+        </div>
+
+        <div class="lms-main-grid">
+          <div class="lms-panel">
+            <div class="lms-panel-head">
+              <div>
+                <h3>My Lab Courses</h3>
+                <span class="lms-panel-sub">Resume any experiment right where you stopped</span>
+              </div>
+              <div class="lms-filter-tabs" id="dashCourseFilters">
+                <button type="button" class="lms-tab active" data-filter="branch">My Branch</button>
+                <button type="button" class="lms-tab" data-filter="active">In Progress</button>
+                <button type="button" class="lms-tab" data-filter="done">Completed</button>
+                <button type="button" class="lms-tab" data-filter="all">All Labs</button>
+              </div>
+            </div>
+            <div id="dashCoursesList" class="lms-courses-list"></div>
+          </div>
+
+          <div class="lms-side-col">
+            <div class="lms-panel">
+              <div class="lms-panel-head">
+                <h3>Year-wise Progress</h3>
+              </div>
+              <div id="dashYearBars" class="lms-year-bars"></div>
+            </div>
+
+            <div class="lms-panel">
+              <div class="lms-panel-head">
+                <h3>Recent Activity</h3>
+              </div>
+              <div id="dashActivityList" class="lms-activity-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: GUIDE -->
+    <section id="page-guide" class="portal-page hidden">
+      <div class="page-head centered">
+        <span class="page-kicker">Quick Start</span>
+        <h2 class="page-title">How to Use the <em>Virtual Lab</em></h2>
+        <p class="page-desc">Go from browsing subjects to running live code and verified simulations in four steps.</p>
+      </div>
+
+      <div class="guide-steps-grid">
+        <article class="glass-info-card">
+          <span class="step-num">STEP 01</span>
+          <h3>Filter by Year, Sem &amp; Branch</h3>
+          <p>Open <strong>Labs</strong>, pick your academic year (1st–4th), narrow by semester or branch, or press <code>Ctrl + K</code> to search any subject or experiment.</p>
+        </article>
+        <article class="glass-info-card">
+          <span class="step-num">STEP 02</span>
+          <h3>Select an Experiment</h3>
+          <p>Every lab includes 3 guided experiments. Inside the CAD Workbench, switch experiments from the left rail to load its unique parameters and procedure.</p>
+        </article>
+        <article class="glass-info-card">
+          <span class="step-num">STEP 03</span>
+          <h3>Simulate or Code Live</h3>
+          <p>Drag sliders to watch real-time waveforms and telemetry update immediately. Programming labs open directly in <strong>Code Lab</strong> with a live runner.</p>
+        </article>
+        <article class="glass-info-card">
+          <span class="step-num">STEP 04</span>
+          <h3>Ask Simu-Bot AI Tutor</h3>
+          <p>Stuck on a reading or error? Click <strong>Hint</strong>, <strong>Review with AI</strong>, or chat with <strong>Simu-Bot</strong> — it sees your current experiment state automatically.</p>
+        </article>
+      </div>
+
+      <div class="guide-table-card">
+        <h3>Supported Code Execution Environments</h3>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Language</th>
+                <th>Execution Mode</th>
+                <th>Capabilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Python 3</strong></td>
+                <td><span class="pill-ok">Live Local</span></td>
+                <td>Isolated local runner with 4s timeout and stdout/stderr capture.</td>
+              </tr>
+              <tr>
+                <td><strong>SQL (SQLite)</strong></td>
+                <td><span class="pill-ok">Live Local</span></td>
+                <td>In-memory database pre-seeded with <code>students</code> and <code>employees</code> tables + formatted grid output.</td>
+              </tr>
+              <tr>
+                <td><strong>HTML / CSS / JS</strong></td>
+                <td><span class="pill-ok">Live Sandbox</span></td>
+                <td>Instant client-side preview rendered inside a sandboxed iframe with console log capture.</td>
+              </tr>
+              <tr>
+                <td><strong>C &amp; Java</strong></td>
+                <td><span class="pill-ok">Live Local</span></td>
+                <td>Compiles and runs natively with local <code>gcc</code> / <code>javac</code> (JDK 21), plus optional AI code review.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="guide-cta">
+        <button type="button" class="btn-neo-primary lg" data-nav="labs">Jump into Labs →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: ABOUT -->
+    <section id="page-about" class="portal-page hidden">
+      <div class="page-head centered">
+        <span class="page-kicker">About the Project</span>
+        <h2 class="page-title">Built for <em>Accessible</em> Engineering Practice</h2>
+        <p class="page-desc">
+          The <strong>AI-Assisted Interactive Engineering Simulation and Virtual Laboratory Platform</strong> brings hands-on experiments, real coding sandboxes, and intelligent tutoring together in one zero-budget web app.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="glass-info-card">
+          <h3>Mission &amp; Scope</h3>
+          <p>Designed to let students practice laboratory concepts from any laptop without costly proprietary simulators or heavy downloads. Covers Science, Hardware, Data/SQL, Coding, Comms/DSP, and AI/ML tracks across 4 years.</p>
+          <ul class="clean-list">
+            <li>Structured engineering labs &amp; workshops</li>
+            <li>Interactive experiments with step checks</li>
+            <li>Offline-ready solvers &amp; local database</li>
+          </ul>
+        </article>
+
+        <article class="glass-info-card">
+          <h3>Zero-Budget Architecture</h3>
+          <p>Engineered to run completely on a local student PC using open-source tools and free-tier AI inference.</p>
+          <ul class="clean-list">
+            <li><strong>Backend:</strong> FastAPI + SQLite + SQLAlchemy</li>
+            <li><strong>Solvers:</strong> 23 pure-Python deterministic engines</li>
+            <li><strong>Frontend:</strong> Vanilla HTML/CSS/JS + HTML5 Canvas</li>
+            <li><strong>AI Tutor:</strong> State-aware Groq AI guidance</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="about-footer-card">
+        <div class="about-footer-text">
+          <strong>Ready to run your first experiment?</strong>
+          <span>Use <code>Ctrl + K</code> anytime inside Labs to filter by topic, branch, or experiment title.</span>
+        </div>
+        <button type="button" class="btn-neo-primary" data-nav="labs">Open Lab Catalog →</button>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <span>AI-Assisted Interactive Engineering Simulation and Virtual Laboratory Platform</span>
+      <span>Built with FastAPI · Deterministic Solvers · AI Tutor</span>
+    </footer>
+  </div>
+
+  <!-- ========== SCREEN 2: BLUEPRINT CAD SPATIAL WORKBENCH ========== -->
+  <div id="workbenchScreen" class="screen workbench-screen hidden">
+    <header class="wb-topbar cad-panel">
+      <div class="wb-left">
+        <button id="backToHubBtn" class="btn-cad btn-ghost">← Labs</button>
+        <button id="wbDashboardBtn" class="btn-cad btn-ghost hidden">Dashboard</button>
+        <div class="wb-title-block">
+          <div class="wb-title-row">
+            <strong id="labTitle">Loading...</strong>
+            <span class="sys-dot"></span>
+          </div>
+          <div id="labMeta" class="lab-meta"></div>
+        </div>
+      </div>
+
+      <div class="wb-actions">
+        <span id="syncBadge" class="sync-badge hidden">● Saved</span>
+        <div class="telemetry-chip">
+          <span class="tel-label">WORKSPACE</span>
+          <strong class="tel-val">CAD BENCH</strong>
+        </div>
+        <button id="toggleJsonBtn" class="btn-cad btn-ghost" title="Toggle Universal Lab State JSON">{ } JSON</button>
+        <button id="toggleTutorBtn" class="btn-cad btn-ghost active" title="Toggle AI Tutor Drawer">AI Tutor</button>
+      </div>
+    </header>
+
+    <main id="workbenchGrid" class="workbench">
+      <!-- Left CAD Precision Rail: Experiments, Concept & Controls -->
+      <aside class="cad-panel rail-panel">
+        <div class="cad-head">
+          <h3>Experiments</h3>
+          <span id="expCount" class="mini-count"></span>
+        </div>
+        <div id="expList" class="exp-list"></div>
+
+        <div class="cad-head section-gap">
+          <h3>Concept</h3>
+        </div>
+        <p id="labTheory" class="theory-box"></p>
+
+        <div class="cad-head section-gap">
+          <h3>Parameters</h3>
+        </div>
+        <div id="controlsContainer"></div>
+      </aside>
+
+      <!-- Center CAD Stage: Code Lab OR Live Simulation Canvas -->
+      <section class="cad-panel stage-panel">
+        <div id="modeToggleBar" class="mode-toggle hidden">
+          <button id="showCodeBtn" class="toggle-btn active">CODE LAB</button>
+          <button id="showSimBtn" class="toggle-btn">LIVE SIMULATION</button>
+        </div>
+
+        <!-- Coding Lab View -->
+        <div id="codeView" class="hidden">
+          <div class="code-toolbar">
+            <div class="code-file-tab">
+              <span class="file-dot"></span>
+              <select id="codeLangSelect" class="code-lang-select" aria-label="Choose programming language">
+                <option value="python">Python 3</option>
+                <option value="c">C (gcc)</option>
+                <option value="java">Java (JDK)</option>
+                <option value="sql">SQL (SQLite)</option>
+                <option value="html">HTML / CSS / JS</option>
+              </select>
+            </div>
+            <div class="code-actions">
+              <button id="blankCodeBtn" class="btn-cad btn-ghost" title="Clear editor to write your own custom code from scratch">+ Blank</button>
+              <button id="resetCodeBtn" class="btn-cad btn-ghost" title="Reload lab starter template">↺ Starter</button>
+              <button id="aiReviewCodeBtn" class="btn-cad btn-secondary">Review with AI</button>
+              <button id="runCodeBtn" class="btn-cad btn-primary">▶ Run Code</button>
+            </div>
+          </div>
+          <p class="code-custom-hint">Editable — write &amp; run your own custom code, switch languages above, or click <strong>+ Blank</strong> to start from scratch.</p>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="Write your custom code here and click Run Code..."></textarea>
+          <div id="stdinWrap" class="stdin-wrap">
+            <label for="stdinInput" class="stdin-label">Custom Input (stdin) — for Python <code>input()</code>, C <code>scanf()</code>, Java <code>Scanner</code></label>
+            <textarea id="stdinInput" class="stdin-input" placeholder="Optional: type input values here (one per line)..."></textarea>
+          </div>
+          <div id="htmlPreviewWrap" class="html-preview-wrap hidden">
+            <div class="cad-head section-gap">
+              <h3>Live Preview</h3>
+              <span class="scope-tag">HTML / CSS / JS</span>
+            </div>
+            <iframe id="htmlPreview" class="html-preview" sandbox="allow-scripts"></iframe>
+          </div>
+          <div class="cad-head section-gap">
+            <h3>Console Output</h3>
+          </div>
+          <pre id="codeOutput" class="code-output">Click "Run Code" to execute your program.</pre>
+          <div id="sqlTableWrap" class="sql-table-wrap hidden"></div>
+        </div>
+
+        <!-- Simulation View -->
+        <div id="simView">
+          <!-- Interactive 3D Chemistry / Physics Apparatus -->
+          <div id="lab3dStage" class="lab3d-stage hidden"></div>
+
+          <div class="cad-head">
+            <h3>Live Simulation Scope</h3>
+            <span class="scope-tag">REAL-TIME</span>
+          </div>
+          <div class="canvas-wrap">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <canvas id="simCanvas" width="600" height="260"></canvas>
+          </div>
+
+          <div class="cad-head section-gap">
+            <h3>Solver Telemetry</h3>
+          </div>
+          <div id="outputsGrid" class="outputs-grid"></div>
+          <div id="anomalyBox" class="anomaly-box hidden"></div>
+        </div>
+
+        <!-- Hidden by default behind { } JSON toggle -->
+        <div id="jsonDrawer" class="json-drawer hidden">
+          <div class="cad-head">
+            <h3>Universal Lab State Schema</h3>
+            <span class="scope-tag">JSON</span>
+          </div>
+          <pre id="jsonViewer" class="json-box">{}</pre>
+        </div>
+      </section>
+
+      <!-- Right Collapsible CAD Panel: Procedure & AI Tutor -->
+      <aside id="tutorPanel" class="cad-panel guide-panel">
+        <div class="cad-head">
+          <h3>Lab Procedure</h3>
+          <span class="status-online">● READY</span>
+        </div>
+        <div id="stepCard" class="step-card"></div>
+        <div id="stepStatus" class="step-status hidden">✓ Target achieved!</div>
+        <div class="guide-actions">
+          <button id="hintBtn" class="btn-cad btn-ghost">Hint</button>
+          <button id="nextStepBtn" class="btn-cad btn-primary">Next Step →</button>
+        </div>
+        <p id="hintText" class="hint-text hidden"></p>
+
+        <div class="tutor-section">
+          <div class="cad-head">
+            <h3>AI Tutor (Simu-Bot)</h3>
+            <span id="tutorModeBadge" class="status-online">● ONLINE</span>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-form">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Ask about code, formulas, or readings..."
+              autocomplete="off"
+            />
+            <button type="submit" id="chatSendBtn" class="btn-cad btn-primary">Send</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ========== STUDENT AUTH MODAL (SIGN IN / REGISTER) ========== -->
+  <div id="authModal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-backdrop" id="authModalBackdrop"></div>
+    <div class="auth-modal-card">
+      <button type="button" id="closeAuthModalBtn" class="auth-close-btn" aria-label="Close">×</button>
+      <div class="auth-modal-head">
+        <span class="page-kicker">Student Account</span>
+        <h3 id="authModalTitle">Sign in to <em>Virtual Lab</em></h3>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <div id="authErrorBox" class="auth-error hidden"></div>
+
+      <form id="loginForm" class="auth-form">
+        <label class="auth-field">
+          <span>Email or Roll Number</span>
+          <input type="text" id="loginIdentifier" placeholder="e.g. 22KP1A0501 or you@college.edu" required autocomplete="username" />
+        </label>
+        <label class="auth-field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" id="loginSubmitBtn" class="btn-neo-primary full-w">Sign In →</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label class="auth-field">
+          <span>Full Name</span>
+          <input type="text" id="regName" placeholder="e.g. Aarav Kumar" required />
+        </label>
+        <div class="auth-row-2">
+          <label class="auth-field">
+            <span>Roll Number (Optional)</span>
+            <input type="text" id="regRoll" placeholder="e.g. 22KP1A0501" />
+          </label>
+          <label class="auth-field">
+            <span>Branch</span>
+            <select id="regBranch">
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+            </select>
+          </label>
+        </div>
+        <div class="auth-row-2">
+          <label class="auth-field">
+            <span>Year</span>
+            <select id="regYear">
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </label>
+          <label class="auth-field">
+            <span>Email</span>
+            <input type="email" id="regEmail" placeholder="you@college.edu" required />
+          </label>
+        </div>
+        <label class="auth-field">
+          <span>Password (min. 6 characters)</span>
+          <input type="password" id="regPassword" placeholder="Create a password" minlength="6" required />
+        </label>
+        <button type="submit" id="regSubmitBtn" class="btn-neo-primary full-w">Create Account &amp; Start →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/coding_labs.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/lab3d.js"></script>
+  <script src="js/auth_dashboard.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

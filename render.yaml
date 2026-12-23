@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ai-virtual-lab-review2
+    runtime: docker
+    plan: free
+    region: singapore
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
