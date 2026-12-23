@@ -1144,9 +1144,9 @@ def seed_database(force: bool = False):
     _ensure_schema()
     db = SessionLocal()
 
-    # Review 2 scope: strictly up to II-II (Year <= 2) and 3 experiments per lab
+    # Review 2 scope: strictly up to II-II (Year <= 2), all official experiments included
     catalog = [
-        {**item, "experiments": item["experiments"][:3]}
+        item
         for item in get_jntuk_r23_catalog()
         if item["year"] <= 2
     ]
